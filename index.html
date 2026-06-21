@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:title" content="CodeQuizHub - Timed Coding Knowledge Practice">
+  <meta property="og:description" content="Practice HTML, CSS, JavaScript, and web development quizzes with timed challenges, instant scoring, and detailed explanations.">
+  <meta property="og:image" content="images.jpg">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="quiz.json" as="fetch" crossorigin>
+</head>
+<body>
+  <a class="skip-link" href="#quizzes">Skip to quizzes</a>
+  <div class="site-progress" id="siteProgress" aria-hidden="true"></div>
+
+  <nav id="navbar" aria-label="Primary navigation">
+    <a href="#hero" class="logo">CodeQuizHub</a>
+    <ul id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#quizzes">Quizzes</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <span class="theme-icon" aria-hidden="true">Light</span>
+      </button>
+    </div>
+  </nav>
+
+  <header id="hero" class="hero">
+    <div class="hero-code-bg" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="hero-badge">Timed coding practice</span>
+        <h1>Build your web skills one quiz at a time.</h1>
+        <p class="hero-lead">Pick a topic, race the timer, and review every answer so your next round gets stronger.</p>
+        <div class="pills">
+          <span class="pill">9 topic quizzes</span>
+          <span class="pill">Instant summary</span>
+          <span class="pill">Progress saved locally</span>
+        </div>
+        <div class="hero-buttons">
+          <a href="#quizzes" class="btn btn-primary">Start Practicing</a>
+          <a href="#about" class="btn btn-ghost">Learn More</a>
+        </div>
+      </div>
+
+        <div class="hero-card" role="region" aria-labelledby="challenge-title">
+        <span class="code-window-dot"></span>
+        <span class="code-window-dot"></span>
+        <span class="code-window-dot"></span>
+        <h2 id="challenge-title">Today&apos;s Challenge</h2>
+        <div class="stat-row">
+          <span>Quiz length</span>
+          <strong>5 questions</strong>
+        </div>
+        <div class="stat-row">
+          <span>Round timer</span>
+          <strong>5 minutes</strong>
+        </div>
+        <div class="stat-row">
+          <span>Best round</span>
+          <strong id="stat-best-hero">-</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="metrics-strip" aria-label="Site highlights">
+      <div class="container metrics-inner">
+        <div class="metric-chip">
+          <strong>9</strong>
+          <span>Topic Quizzes</span>
+        </div>
+        <div class="metric-chip">
+          <strong>45</strong>
+          <span>Total Questions</span>
+        </div>
+        <div class="metric-chip">
+          <strong>5m</strong>
+          <span>Timed Rounds</span>
+        </div>
+        <div class="metric-chip">
+          <strong>100%</strong>
+          <span>Reviewable</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container about-card">
+        <div>
+          <span class="section-tag">About</span>
+          <h2>Practice that feels quick, focused, and useful.</h2>
+          <p>CodeQuizHub helps beginners and growing developers test HTML, CSS, JavaScript, accessibility, responsive design, cyber safety, and general tech knowledge.</p>
+          <p>Every quiz gives you a final score, correct and incorrect answers, and a review list so you can learn from the round instead of just guessing and moving on.</p>
+        </div>
+
+        <div class="about-panel">
+          <h3>Why it works</h3>
+          <p>Short rounds make practice easy to repeat. Timers add energy. The summary screen shows exactly what to study next.</p>
+          <div class="feature-list" aria-label="Quiz features">
+            <span>Focused topics</span>
+            <span>Live timer</span>
+            <span>Answer review</span>
+          </div>
+          <a href="#quizzes" class="btn btn-primary">Choose a Quiz</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="quizzes">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">Quiz library</span>
+          <h2 id="quiz-library-title">All Quizzes</h2>
+          <p>Search, filter, and launch a quiz. Each one opens on its own page so the round feels focused.</p>
+        </div>
+
+        <div class="quizzes-layout">
+          <div role="region" aria-labelledby="quiz-library-title">
+            <div class="quiz-toolbar">
+              <label class="visually-hidden" for="quiz-filter-q">Search quizzes</label>
+              <input id="quiz-filter-q" class="quiz-filter-input" type="search" placeholder="Search quiz topics..." autocomplete="off" aria-describedby="quiz-library-status">
+
+              <label class="visually-hidden" for="quiz-topic-select">Filter quizzes</label>
+              <select id="quiz-topic-select" class="quiz-filter-select" aria-describedby="quiz-library-status">
+                <option value="">All Quizzes</option>
+              </select>
+            </div>
+
+            <p id="quiz-load-status" class="app-notice hidden" role="status" aria-live="polite"></p>
+            <p id="quiz-library-status" class="visually-hidden" role="status" aria-live="polite">Loading quiz library.</p>
+            <p id="quiz-filter-empty" class="quiz-filter-empty hidden" role="status">
+              No quizzes match your filter. Try another search or choose All Quizzes.
+            </p>
+
+            <div class="quiz-grid is-loading" id="quiz-grid" role="list" aria-busy="true"></div>
+          </div>
+
+          <aside class="progress-panel" role="complementary" aria-labelledby="progress-panel-title" aria-live="polite">
+            <h3 id="progress-panel-title">Your Progress</h3>
+            <p>Saved on this device only.</p>
+            <div class="stat-row">
+              <span>Quizzes Completed</span>
+              <strong id="stat-completed">0</strong>
+            </div>
+            <div class="stat-row">
+              <span>Available</span>
+              <strong id="stat-available">0</strong>
+            </div>
+            <div class="stat-row">
+              <span>Best Round</span>
+              <strong id="stat-best">-</strong>
+            </div>
+            <div class="stat-row">
+              <span>Last Played</span>
+              <strong id="stat-last">-</strong>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <span class="section-tag">Contact</span>
+          <h2>Questions or feedback?</h2>
+          <p>Send a quick message and keep building. Small improvements make this quiz hub better.</p>
+          <p><strong>Email:</strong> <a href="mailto:info.codquiz@gmail.com">info.codquiz@gmail.com</a></p>
+          <p><strong>Phone:</strong> <a href="tel:+11234567890">(123) 456-7890</a></p>
+        </div>
+
+        <form id="contactForm" class="contact-form" novalidate>
+          <label class="visually-hidden" for="cf-name">Your name</label>
+          <input type="text" id="cf-name" name="name" placeholder="Full name" required autocomplete="name">
+
+          <label class="visually-hidden" for="cf-email">Email</label>
+          <input type="email" id="cf-email" name="email" placeholder="Email address" required autocomplete="email">
+
+          <label class="visually-hidden" for="cf-message">Message</label>
+          <textarea id="cf-message" name="message" placeholder="Tell us a little about your question" rows="5" maxlength="600" required></textarea>
+
+          <p class="char-count"><span id="charCount">0</span> / 600</p>
+
+          <label class="consent-line">
+            <input type="checkbox" id="cf-consent" name="consent" required>
+            I agree to be contacted about my inquiry.
+          </label>
+
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p class="hidden form-success" id="formSuccess">Message received. Thank you!</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <strong>CodeQuizHub</strong>
+      <span>2026 CodeQuizHub. Keep practicing.</span>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" aria-label="Back to top">
+    <span aria-hidden="true">↑</span>
+  </button>
+  <script src="script.js"></script>
+</body>
+</html>

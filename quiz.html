@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:title" content="CodeQuizHub - Timed Coding Knowledge Practice">
+  <meta property="og:description" content="Practice HTML, CSS, JavaScript, and web development quizzes with timed challenges, instant scoring, and detailed explanations.">
+  <meta property="og:image" content="images.jpg">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="quiz.json" as="fetch" crossorigin>
+</head>
+<body>
+  <a class="skip-link" href="#question-card">Skip to question</a>
+  <div class="site-progress" id="siteProgress" aria-hidden="true"></div>
+
+  <nav id="navbar" aria-label="Primary navigation">
+    <a href="index.html" class="logo">CodeQuizHub</a>
+    <ul id="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#quizzes">Quizzes</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <span class="theme-icon" aria-hidden="true">Light</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="quiz-page">
+    <section class="quiz-screen" data-page="quiz">
+      <div class="quiz-shell-bg" aria-hidden="true"></div>
+      <div class="quiz-top">
+        <div role="region" aria-labelledby="quiz-title">
+          <p class="hero-badge" id="quiz-kicker">Loading quiz</p>
+          <h1 id="quiz-title">CodeQuizHub</h1>
+          <p class="quiz-description" id="quiz-description">Getting your questions ready...</p>
+        </div>
+        <div class="timer-badge" role="timer" aria-live="polite" aria-atomic="true">
+          <span id="timer-label">Time</span>
+          <strong id="timer">00:00</strong>
+        </div>
+      </div>
+
+      <p id="quiz-load-status" class="app-notice hidden" role="status" aria-live="polite"></p>
+      <p id="quiz-live-status" class="visually-hidden" role="status" aria-live="polite">Loading quiz.</p>
+
+      <div class="progress-wrap" role="region" aria-label="Quiz progress">
+        <div class="progress-track">
+          <div class="progress-bar" id="progress-bar" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="progress-text">Question 1 of 5</span>
+          <span id="answered-text">0 answered</span>
+        </div>
+      </div>
+
+      <article class="question-card" id="question-card" role="group" aria-labelledby="question-text" aria-describedby="progress-text answered-text">
+        <div class="question-number" id="question-number">Question 1</div>
+        <h2 id="question-text">Loading...</h2>
+        <div class="options" id="choices" role="radiogroup" aria-labelledby="question-text"></div>
+
+        <div class="question-footer-actions">
+          <button type="button" class="btn btn-ghost" id="prevBtn">Previous</button>
+          <button type="button" class="btn btn-primary btn-next" id="nextBtn" disabled>Next</button>
+        </div>
+      </article>
+
+      <section class="results-panel hidden" id="score-panel" role="region" aria-labelledby="results-heading" aria-live="polite" aria-atomic="true">
+        <div class="results-panel-inner">
+          <p class="results-kicker">Quiz complete</p>
+          <h2 class="results-heading" id="results-heading">Your Summary</h2>
+          <p class="results-sub" id="results-message">Nice work finishing the quiz.</p>
+
+          <div class="results-metrics">
+            <div class="results-metric">
+              <span class="metric-value" id="score-value">0%</span>
+              <span class="metric-label">Score</span>
+            </div>
+            <div class="results-metric">
+              <span class="metric-value" id="correct-count">0</span>
+              <span class="metric-label">Correct</span>
+            </div>
+            <div class="results-metric">
+              <span class="metric-value" id="incorrect-count">0</span>
+              <span class="metric-label">Incorrect</span>
+            </div>
+            <div class="results-metric">
+              <span class="metric-value" id="time-used">0:00</span>
+              <span class="metric-label">Time Used</span>
+            </div>
+          </div>
+
+          <h3 class="results-review-heading">Answer Review</h3>
+          <div class="review-scroll" id="answer-review" role="list"></div>
+
+          <div class="results-actions">
+            <button type="button" class="btn btn-primary" id="restart-btn">Retake Quiz</button>
+            <a class="btn btn-ghost" href="index.html#quizzes">Back to Home</a>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,427 @@
+{
+  "quizzes": [
+    {
+      "id": 1,
+      "title": "Quiz 1: HTML Basics",
+      "description": "Test your knowledge of core HTML concepts and tags.",
+      "questions": [
+        {
+          "question": "What does HTML stand for?",
+          "choices": [
+            "Hyper Text Markup Language",
+            "High Tech Modern Language",
+            "Hyper Transfer Markdown Language",
+            "Home Tool Markup Language"
+          ],
+          "correctAnswer": 0
+        },
+        {
+          "question": "Which HTML tag is used for the largest heading?",
+          "choices": ["<h6>", "<heading>", "<h1>", "<head>"],
+          "correctAnswer": 2
+        },
+        {
+          "question": "Which tag creates a hyperlink?",
+          "choices": ["<link>", "<a>", "<href>", "<url>"],
+          "correctAnswer": 1
+        },
+        {
+          "question": "Which tag is used to display an image?",
+          "choices": ["<image>", "<img>", "<picture>", "<src>"],
+          "correctAnswer": 1
+        },
+        {
+          "question": "Which HTML element is used for an unordered list?",
+          "choices": ["<ol>", "<ul>", "<li>", "<list>"],
+          "correctAnswer": 1
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Quiz 2: CSS Fundamentals",
+      "description": "Check your understanding of CSS styling and layout basics.",
+      "questions": [
+        {
+          "question": "What does CSS stand for?",
+          "choices": [
+            "Creative Style Sheets",
+            "Cascading Style Sheets",
+            "Computer Style Syntax",
+            "Colorful Style System"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "question": "Which property changes the text color?",
+          "choices": ["font-color", "text-style", "color", "foreground"],
+          "correctAnswer": 2
+        },
+        {
+          "question": "Which property changes the background color of an element?",
+          "choices": ["bgcolor", "background-color", "color-fill", "background-style"],
+          "correctAnswer": 1
+        },
+        {
+          "question": "Which CSS property controls the space inside an element, between content and border?",
+          "choices": ["margin", "padding", "spacing", "border-gap"],
+          "correctAnswer": 1
+        },
+        {
+          "question": "Which value of position places an element relative to its normal location?",
+          "choices": ["absolute", "fixed", "relative", "static"],
+          "correctAnswer": 2
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Quiz 3: JavaScript Essentials",
+      "description": "A quick quiz on JavaScript syntax and behavior.",
+      "questions": [
+        {
+          "question": "Which keyword is used to declare a variable in JavaScript?",
+          "choices": ["var", "let", "const", "All of the above"],
+          "correctAnswer": 3
+        },
+        {
+          "question": "Which symbol is commonly used for single-line comments in JavaScript?",
+          "choices": ["<!-- -->", "//", "/* */", "#"],
+          "correctAnswer": 1
+        },
+        {
+          "question": "How do you write a function in JavaScript?",
+          "choices": [
+            "function myFunc() {}",
+            "create myFunc() {}",
+            "def myFunc() {}",
+            "func myFunc() {}"
+          ],
+          "correctAnswer": 0
+        },
+        {
+          "question": "Which method writes a message to the browser console?",
+          "choices": ["print()", "console.log()", "write()", "alert.log()"],
+          "correctAnswer": 1
+        },
+        {
+          "question": "Which operator checks both value and type equality?",
+          "choices": ["=", "==", "===", "!="],
+          "correctAnswer": 2
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": " Quiz 4: Web Accessibility",
+      "description": "Questions about building websites that are usable for everyone.",
+      "questions": [
+        {
+          "question": "Why is alt text important for images?",
+          "choices": [
+            "It makes images load faster",
+            "It helps screen readers describe images",
+            "It changes the image size",
+            "It adds animation to images"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "question": "Which is the best reason to use high color contrast?",
+          "choices": [
+            "It makes coding easier",
+            "It improves readability",
+            "It reduces file size",
+            "It centers text automatically"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "question": "Why should form fields have labels?",
+          "choices": [
+            "To make pages longer",
+            "To help users understand what to enter",
+            "To hide placeholder text",
+            "To increase image quality"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "question": "Which HTML element is best for a clickable button action?",
+          "choices": ["<div>", "<span>", "<button>", "<section>"],
+          "correctAnswer": 2
+        },
+        {
+          "question": "What is one benefit of keyboard-friendly navigation?",
+          "choices": [
+            "It helps users who cannot use a mouse",
+            "It removes the need for CSS",
+            "It hides links from users",
+            "It makes pages print better"
+          ],
+          "correctAnswer": 0
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Quiz 5:Responsive Web Design",
+      "description": "How well do you know mobile-friendly design principles?",
+      "questions": [
+        {
+          "question": "What is responsive web design?",
+          "choices": [
+            "A site that only works on phones",
+            "A design that adapts to different screen sizes",
+            "A site that loads in under one second",
+            "A design with many animations"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "question": "Which CSS feature is commonly used to apply styles at different screen widths?",
+          "choices": ["variables", "media queries", "keyframes", "filters"],
+          "correctAnswer": 1
+        },
+        {
+          "question": "Which layout method is especially useful for one-dimensional alignment?",
+          "choices": ["float", "Flexbox", "table", "inline-block"],
+          "correctAnswer": 1
+        },
+        {
+          "question": "Why should buttons be large enough on mobile?",
+          "choices": [
+            "To reduce HTML size",
+            "To make them easier to tap",
+            "To improve search rankings only",
+            "To avoid using JavaScript"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "question": "What does the viewport meta tag help with?",
+          "choices": [
+            "Playing video automatically",
+            "Controlling page scaling on mobile devices",
+            "Adding audio to a website",
+            "Connecting CSS files"
+          ],
+          "correctAnswer": 1
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Quiz 6: Internet and Web Basics",
+      "description": "Foundational questions about how the web works.",
+      "questions": [
+        {
+          "question": "What does URL stand for?",
+          "choices": [
+            "Universal Resource Locator",
+            "Uniform Resource Locator",
+            "Unified Reference Link",
+            "User Resource Link"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "question": "What is a browser used for?",
+          "choices": [
+            "To build computer hardware",
+            "To view and interact with websites",
+            "To connect printers",
+            "To edit video files"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "question": "Which of these is a web browser?",
+          "choices": ["Chrome", "Python", "Windows", "HTML"],
+          "correctAnswer": 0
+        },
+        {
+          "question": "What does HTTP commonly relate to?",
+          "choices": [
+            "A programming language",
+            "A protocol for transferring web data",
+            "An image format",
+            "A font library"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "question": "What is a domain name?",
+          "choices": [
+            "The code used for page colors",
+            "A human-readable website address",
+            "A type of keyboard",
+            "A hidden JavaScript function"
+          ],
+          "correctAnswer": 1
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Quiz 7: Digital Design Principles",
+      "description": "A short quiz on layout, hierarchy, and visual communication.",
+      "questions": [
+        {
+          "question": "What is visual hierarchy?",
+          "choices": [
+            "Putting all text at the same size",
+            "Organizing content so important items stand out",
+            "Using only black and white",
+            "Keeping every section identical"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "question": "Why is whitespace useful in design?",
+          "choices": [
+            "It reduces clarity",
+            "It helps separate content and improve readability",
+            "It removes the need for headings",
+            "It automatically adds color"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "question": "What is the main purpose of consistent typography?",
+          "choices": [
+            "To make content easier to read and more unified",
+            "To hide design problems",
+            "To reduce image loading time",
+            "To replace navigation"
+          ],
+          "correctAnswer": 0
+        },
+        {
+          "question": "Which choice usually improves readability most?",
+          "choices": [
+            "Very long paragraphs with no spacing",
+            "Clear headings and grouped sections",
+            "Tiny text with bright backgrounds",
+            "Using many different fonts at once"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "question": "Why should a call-to-action button stand out?",
+          "choices": [
+            "So users can easily find the next step",
+            "So it blends into the page",
+            "So it looks like body text",
+            "So it replaces the navigation menu"
+          ],
+          "correctAnswer": 0
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Quiz 8: Cyber Safety",
+      "description": "Basic digital safety and security awareness.",
+      "questions": [
+        {
+          "question": "What is a strong password usually like?",
+          "choices": [
+            "Short and easy to guess",
+            "A mix of letters, numbers, and symbols",
+            "The word password",
+            "Your first name only"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "question": "What should you do if you receive a suspicious email link?",
+          "choices": [
+            "Click it immediately",
+            "Ignore warning signs",
+            "Avoid clicking and verify the source",
+            "Forward it to everyone"
+          ],
+          "correctAnswer": 2
+        },
+        {
+          "question": "What is phishing?",
+          "choices": [
+            "A way to improve Wi-Fi speed",
+            "A scam to trick people into giving information",
+            "A method for compressing files",
+            "A type of monitor"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "question": "Why is two-factor authentication useful?",
+          "choices": [
+            "It adds an extra step of security",
+            "It removes the need for passwords",
+            "It makes websites colorful",
+            "It speeds up downloads"
+          ],
+          "correctAnswer": 0
+        },
+        {
+          "question": "Which is safest when using public Wi-Fi?",
+          "choices": [
+            "Entering sensitive data on unknown websites",
+            "Using secure websites and being cautious",
+            "Disabling all passwords",
+            "Sharing accounts with friends"
+          ],
+          "correctAnswer": 1
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Quiz 9:General Tech Trivia",
+      "description": "A mixed set of beginner-friendly technology questions.",
+      "questions": [
+        {
+          "question": "What does CPU stand for?",
+          "choices": [
+            "Central Processing Unit",
+            "Computer Primary Utility",
+            "Central Program Upload",
+            "Core Power Usage"
+          ],
+          "correctAnswer": 0
+        },
+        {
+          "question": "What does RAM help a computer do?",
+          "choices": [
+            "Store permanent files for years",
+            "Temporarily hold data for active tasks",
+            "Print documents",
+            "Create internet cables"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "question": "Which device is an output device?",
+          "choices": ["Keyboard", "Mouse", "Monitor", "Microphone"],
+          "correctAnswer": 2
+        },
+        {
+          "question": "What is software?",
+          "choices": [
+            "The physical parts of a computer",
+            "Programs and applications that run on a device",
+            "The computer desk",
+            "A type of internet connection"
+          ],
+          "correctAnswer": 1
+        },
+        {
+          "question": "Which file type is commonly used for web pages?",
+          "choices": [".html", ".mp3", ".png", ".exe"],
+          "correctAnswer": 0
+        }
+      ]
+    }
+  ]
+}
